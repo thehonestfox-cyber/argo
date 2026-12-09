@@ -17,8 +17,6 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -176,7 +174,7 @@ fun DiarioScreen(onOpen: (String) -> Unit) {
 
 @Composable
 private fun Icon2() {
-    Icon(imageVector = Icons.Default.Check, contentDescription = "Consegnato", tint = androidx.compose.ui.graphics.Color.White)
+    Icon(imageVector = AppIcons.Check, contentDescription = "Consegnato", tint = androidx.compose.ui.graphics.Color.White)
 }
 
 @Composable

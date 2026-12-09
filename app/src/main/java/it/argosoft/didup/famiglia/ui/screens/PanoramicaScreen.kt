@@ -23,9 +23,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExtendedFloatingActionButton
@@ -264,7 +261,7 @@ fun PanoramicaScreen(
                 containerColor = MaterialTheme.colorScheme.primary,
             ) {
                 Icon(
-                    imageVector = Icons.Default.Add,
+                    imageVector = AppIcons.Plus,
                     contentDescription = "Azioni rapide",
                     modifier = Modifier.rotate(rotation),
                 )
@@ -287,7 +284,7 @@ private fun MiniFabAction(label: String, onClick: () -> Unit) {
             )
         }
         SmallFloatingActionButton(onClick = onClick, shape = CircleShape) {
-            Icon(Icons.Default.Add, contentDescription = label)
+            Icon(AppIcons.Plus, contentDescription = label)
         }
     }
 }

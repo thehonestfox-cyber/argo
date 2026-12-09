@@ -12,8 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExtendedFloatingActionButton
@@ -111,7 +109,7 @@ fun RicevimentoScreen(onBack: () -> Unit) {
         floatingActionButton = {
             ExtendedFloatingActionButton(
                 onClick = { },
-                icon = { Icon(Icons.Default.Add, contentDescription = null) },
+                icon = { Icon(AppIcons.Plus, contentDescription = null) },
                 text = { Text("Prenota") },
                 shape = MaterialTheme.shapes.extraLarge,
             )

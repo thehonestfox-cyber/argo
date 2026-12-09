@@ -5,10 +5,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.DateRange
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -50,9 +46,9 @@ import it.argosoft.didup.famiglia.ui.screens.VotiScreen
 private data class BottomTab(val route: String, val label: String, val icon: ImageVector)
 
 private val bottomTabs = listOf(
-    BottomTab("panoramica", "Panoramica", Icons.Default.Home),
+    BottomTab("panoramica", "Panoramica", AppIcons.Home),
     BottomTab("diario", "Diario", AppIcons.Calendar),
-    BottomTab("menu", "Menu", Icons.Default.Menu),
+    BottomTab("menu", "Menu", AppIcons.MenuLines),
 )
 
 @Composable
