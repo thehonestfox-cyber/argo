@@ -48,7 +48,24 @@ jobs:
           RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD || 'didup-m3e-ci' }}
           RELEASE_KEY_ALIAS: didup
           RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD || 'didup-m3e-ci' }}
-        run: ./gradlew assembleRelease --stacktrace
+        run: |
+          set -o pipefail
+          ./gradlew assembleRelease --stacktrace 2>&1 | tee build-out.log
+
+      - name: Report failure log
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            echo "## CI build failure — $(date -u +%FT%TZ)"
+            echo '```'
+            tail -n 150 build-out.log || echo "(no build-out.log)"
+            echo '```'
+          } > ci-failure-body.md
+          gh issue create --repo "$GITHUB_REPOSITORY" \
+            --title "CI build log (automated) — run ${GITHUB_RUN_ID}" \
+            --body-file ci-failure-body.md || true
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
