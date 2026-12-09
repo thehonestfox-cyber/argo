@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand palette extracted from the original APK assets (see REVERSE_ENGINEERING.md). -->
+    <color name="brand_navy">#34558B</color>
+    <color name="brand_navy_dark">#213456</color>
+    <color name="brand_teal">#00A4B8</color>
+    <color name="brand_yellow">#FCBB41</color>
+    <color name="brand_red">#FF565E</color>
+    <color name="brand_green">#3ED598</color>
+    <color name="launcher_bg">#34558B</color>
+</resources>
