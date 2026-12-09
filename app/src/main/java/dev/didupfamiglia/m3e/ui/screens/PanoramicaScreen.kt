@@ -42,7 +42,7 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import dev.didupfamiglia.m3e.data.DemoData
+import dev.didupfamiglia.m3e.data.SchoolData
 import dev.didupfamiglia.m3e.data.VoceBacheca
 import dev.didupfamiglia.m3e.ui.components.AccentIcon
 import dev.didupfamiglia.m3e.ui.components.AppIcons
@@ -64,8 +64,8 @@ fun PanoramicaScreen(
 ) {
     var mediaVisible by remember { mutableStateOf(true) }
     var fabOpen by remember { mutableStateOf(false) }
-    val (assenze, ritardi, uscite) = DemoData.conteggiAppello()
-    val media = DemoData.mediaGenerale()
+    val (assenze, ritardi, uscite) = SchoolData.conteggiAppello()
+    val media = SchoolData.mediaGenerale()
 
     Box(modifier = Modifier.fillMaxSize()) {
         LazyColumn(
@@ -81,7 +81,7 @@ fun PanoramicaScreen(
                         .padding(horizontal = 20.dp, vertical = 16.dp),
                 ) {
                     Text(
-                        text = "Buongiorno, ${DemoData.studente.nome}",
+                        text = "Buongiorno, ${SchoolData.studente.nome}",
                         style = MaterialTheme.typography.headlineSmall,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
@@ -97,18 +97,19 @@ fun PanoramicaScreen(
                             contentAlignment = Alignment.Center,
                         ) {
                             Text(
-                                text = DemoData.studente.iniziali,
+                                text = SchoolData.studente.iniziali,
                                 color = MaterialTheme.colorScheme.onPrimary,
                                 style = MaterialTheme.typography.titleMedium,
                             )
                         }
                         Column {
                             Text(
-                                text = DemoData.studente.nomeCompleto,
+                                text = SchoolData.studente.nomeCompleto,
                                 style = MaterialTheme.typography.titleSmall,
                             )
                             Text(
-                                text = "${DemoData.studente.classe} — ${DemoData.studente.istituto}",
+                                text = "${SchoolData.studente.classe} — ${SchoolData.studente.istituto}" +
+                                    if (SchoolData.isDemo) " · Modalità demo" else " · Dati reali Argo",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -190,7 +191,7 @@ fun PanoramicaScreen(
 
             // Bacheca in evidenza
             items(3) { index ->
-                val voce = DemoData.bacheca[index]
+                val voce = SchoolData.bacheca[index]
                 BachecaPreview(voce = voce, onClick = { onOpen("bacheca") })
             }
 

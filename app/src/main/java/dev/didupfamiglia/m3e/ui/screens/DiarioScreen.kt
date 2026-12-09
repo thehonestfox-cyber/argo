@@ -31,7 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import dev.didupfamiglia.m3e.data.DemoData
+import dev.didupfamiglia.m3e.data.SchoolData
 import dev.didupfamiglia.m3e.data.Giornata
 import dev.didupfamiglia.m3e.ui.components.AccentIcon
 import dev.didupfamiglia.m3e.ui.components.AppIcons
@@ -48,7 +48,7 @@ import dev.didupfamiglia.m3e.ui.theme.BrandTeal
 @Composable
 fun DiarioScreen(onOpen: (String) -> Unit) {
     var selectedDay by remember { mutableStateOf(0) }
-    val giorni = DemoData.giorni
+    val giorni = SchoolData.giorni
     val giorno = giorni[selectedDay]
 
     Column(modifier = Modifier.fillMaxSize()) {
@@ -74,7 +74,7 @@ fun DiarioScreen(onOpen: (String) -> Unit) {
             giorni.forEachIndexed { index, g ->
                 DayChip(
                     label = g.titolo,
-                    date = g.data.substringBefore(" "),
+                    date = g.data.substringAfterLast(" "),
                     selected = index == selectedDay,
                     modifier = Modifier.weight(1f),
                 ) { selectedDay = index }
@@ -222,8 +222,12 @@ private fun LezioneCard(giornata: Giornata, index: Int, ora: dev.didupfamiglia.m
     ) {
         Row(modifier = Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(ora.ora.substringBefore(" - "), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-                Text(ora.ora.substringAfter("- "), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (ora.ora.contains(" - ") || ora.ora.contains("- ")) {
+                    Text(ora.ora.substringBefore(" - "), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                    Text(ora.ora.substringAfter("- "), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                } else {
+                    Text(ora.ora, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                }
             }
             Spacer(Modifier.size(14.dp))
             Column(modifier = Modifier.weight(1f)) {

@@ -86,8 +86,8 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.create_release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0
-          name: didUP Famiglia M3E v1.0.0 — rebuild Material 3 Expressive
+          tag_name: v1.1.0
+          name: didUP Famiglia M3E v1.1.0 — dati reali Argo + Material 3 Expressive
           body: |
             **App indipendente**: ricostruzione open source di `didUP Famiglia`
             (Argo Software) ottenuta tramite reverse engineering dell'APK originale
@@ -96,6 +96,13 @@ jobs:
             ⚠️ **Non è un aggiornamento dell'app ufficiale**: ha un applicationId
             proprio (`dev.didupfamiglia.m3e`), si installa affiancata all'originale
             e non la sostituisce né la aggiorna mai.
+
+            **Novità v1.1.0 — dati reali**: login con il proprio account Argo
+            (codice scuola + username + password). L'app scarica da Argo i dati
+            reali dello studente: voti, medie, compiti, diario/registro, bacheca,
+            note, assenze. Le sezioni non coperte dall'API (tasse, ricevimenti,
+            pagella, mensa, comunicazioni ministeriali) restano dimostrative.
+            Modalità demo sempre disponibile. Le credenziali restano sul dispositivo.
 
             - 📄 Report di reverse engineering: `REVERSE_ENGINEERING.md`
             - 🎨 Palette e tipografia (Poppins) estratti dall'APK originale

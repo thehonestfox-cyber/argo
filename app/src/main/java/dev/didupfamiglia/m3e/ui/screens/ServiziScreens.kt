@@ -24,7 +24,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import dev.didupfamiglia.m3e.data.DemoData
+import dev.didupfamiglia.m3e.data.SchoolData
 import dev.didupfamiglia.m3e.data.StatoTassa
 import dev.didupfamiglia.m3e.ui.components.AccentIcon
 import dev.didupfamiglia.m3e.ui.components.AppIcons
@@ -58,7 +58,7 @@ fun TasseScreen(onBack: () -> Unit) {
                             String.format(
                                 Locale.ITALY,
                                 "€ %.2f",
-                                DemoData.tasse.filter { it.stato != StatoTassa.PAGATA }.sumOf { it.importo },
+                                SchoolData.tasse.filter { it.stato != StatoTassa.PAGATA }.sumOf { it.importo },
                             ),
                             style = MaterialTheme.typography.headlineMedium,
                             color = MaterialTheme.colorScheme.primary,
@@ -66,7 +66,7 @@ fun TasseScreen(onBack: () -> Unit) {
                     }
                 }
             }
-            items(DemoData.tasse) { tassa ->
+            items(SchoolData.tasse) { tassa ->
                 val (container, content, label) = when (tassa.stato) {
                     StatoTassa.PAGATA -> Triple(BrandGreen.copy(alpha = 0.2f), BrandGreen, "Pagata")
                     StatoTassa.IN_ATTESA -> Triple(BrandYellow.copy(alpha = 0.3f), MaterialTheme.colorScheme.onSurface, "In attesa")
@@ -120,7 +120,7 @@ fun RicevimentoScreen(onBack: () -> Unit) {
             contentPadding = PaddingValues(vertical = 12.dp, horizontal = 20.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            items(DemoData.ricevimenti) { pren ->
+            items(SchoolData.ricevimenti) { pren ->
                 Card(shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth()) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -176,14 +176,14 @@ fun PagellaScreen(onBack: () -> Unit) {
                             color = MaterialTheme.colorScheme.onPrimary,
                         )
                         Text(
-                            "Primo quadrimestre a.a. 2026/2027 — ${DemoData.studente.nomeCompleto}, ${DemoData.studente.classe}",
+                            "Primo quadrimestre a.a. 2026/2027 — ${SchoolData.studente.nomeCompleto}, ${SchoolData.studente.classe}",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.85f),
                         )
                     }
                 }
             }
-            items(DemoData.pagellaPrimo) { voce ->
+            items(SchoolData.pagellaPrimo) { voce ->
                 Card(shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth()) {
                     Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                         Column(modifier = Modifier.weight(1f)) {
@@ -212,7 +212,7 @@ fun AppelloScreen(onBack: () -> Unit) {
             contentPadding = PaddingValues(vertical = 12.dp, horizontal = 20.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            items(DemoData.assenze) { assenza ->
+            items(SchoolData.assenze) { assenza ->
                 Card(shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth()) {
                     Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                         AccentIcon(
@@ -231,7 +231,16 @@ fun AppelloScreen(onBack: () -> Unit) {
                         Spacer(Modifier.size(12.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(assenza.tipo, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-                            Text("${assenza.data} — dalle ${assenza.da} alle ${assenza.a}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(
+                                buildString {
+                                    append(assenza.data)
+                                    if (assenza.da.isNotBlank() || assenza.a.isNotBlank()) {
+                                        append(" — dalle ${assenza.da} alle ${assenza.a}")
+                                    }
+                                },
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
                         }
                         StatusPill(
                             text = if (assenza.giustificata) "Giustificata" else "Da giustificare",
@@ -254,7 +263,7 @@ fun MensaScreen(onBack: () -> Unit) {
             contentPadding = PaddingValues(vertical = 12.dp, horizontal = 20.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            items(DemoData.mensa) { pasto ->
+            items(SchoolData.mensa) { pasto ->
                 Card(shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth()) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text(pasto.data, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
@@ -281,7 +290,7 @@ fun ComunicazioniScreen(onBack: () -> Unit) {
             contentPadding = PaddingValues(vertical = 12.dp, horizontal = 20.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            items(DemoData.comunicazioni) { com ->
+            items(SchoolData.comunicazioni) { com ->
                 Card(shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth()) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {

@@ -28,7 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import dev.didupfamiglia.m3e.data.DemoData
+import dev.didupfamiglia.m3e.data.SchoolData
 import dev.didupfamiglia.m3e.ui.components.AccentIcon
 import dev.didupfamiglia.m3e.ui.components.AppIcons
 
@@ -53,15 +53,15 @@ fun ProfiloScreen(onBack: () -> Unit, onLogout: () -> Unit) {
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    DemoData.studente.iniziali,
+                    SchoolData.studente.iniziali,
                     style = MaterialTheme.typography.displaySmall,
                     color = MaterialTheme.colorScheme.onPrimary,
                 )
             }
             Spacer(Modifier.height(12.dp))
-            Text(DemoData.studente.nomeCompleto, style = MaterialTheme.typography.titleLarge)
+            Text(SchoolData.studente.nomeCompleto, style = MaterialTheme.typography.titleLarge)
             Text(
-                "${DemoData.studente.classe} — ${DemoData.studente.istituto}",
+                "${SchoolData.studente.classe} — ${SchoolData.studente.istituto}",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -85,8 +85,8 @@ fun ProfiloScreen(onBack: () -> Unit, onLogout: () -> Unit) {
                     DatoRiga("Nome utente", "sofia.bianchi")
                     DatoRiga("Codice fiscale", "BNCSFA04C48F912X")
                     DatoRiga("Anno scolastico", "2026/2027")
-                    DatoRiga("Classe", DemoData.studente.classe)
-                    DatoRiga("Istituto", DemoData.studente.istituto)
+                    DatoRiga("Classe", SchoolData.studente.classe)
+                    DatoRiga("Istituto", SchoolData.studente.istituto)
                 }
             }
 

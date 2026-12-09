@@ -27,7 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import dev.didupfamiglia.m3e.data.DemoData
+import dev.didupfamiglia.m3e.data.SchoolData
 import dev.didupfamiglia.m3e.ui.components.StatusPill
 import dev.didupfamiglia.m3e.ui.theme.BrandLilac
 import dev.didupfamiglia.m3e.ui.theme.BrandSalmon
@@ -60,7 +60,7 @@ fun OrarioScreen(onBack: () -> Unit) {
         ) {
             item {
                 Text(
-                    "Orario settimanale — ${DemoData.studente.classe}",
+                    "Orario settimanale — ${SchoolData.studente.classe}",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -100,7 +100,7 @@ fun OrarioScreen(onBack: () -> Unit) {
                             fontWeight = FontWeight.Bold,
                         )
                         Spacer(Modifier.height(8.dp))
-                        val lezioniGiorno = DemoData.giorni[dayIndex % DemoData.giorni.size].lezioni
+                        val lezioniGiorno = SchoolData.giorni[dayIndex % SchoolData.giorni.size].lezioni
                         lezioniGiorno.forEach { ora ->
                             Row(
                                 modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),

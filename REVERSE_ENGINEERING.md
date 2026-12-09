@@ -126,7 +126,7 @@ L'APK condiviso non contiene il Dart AOT snapshot, quindi l'UI è stata
 
 Differenza dichiarata: i dati sono **locali e dimostrativi** (nessun endpoint API
 recuperabile dall'artifact — le chiamate vivevano nel Dart). L'architettura dati
-(`data/Models.kt`, `data/DemoData.kt`) è pronta per essere sostituita da un
+(`data/Models.kt`, `data/SchoolData.kt`) è pronta per essere sostituita da un
 repository REST/OIDC reale.
 
 ## 7. Note di sicurezza
@@ -138,3 +138,44 @@ repository REST/OIDC reale.
   affiancata all'originale e **non può sostituire né aggiornare l'app ufficiale**.
 - Questa ricostruzione non è affiliata ad Argo Software; è un esercizio di
   reverse engineering/Material 3 Expressive.
+
+## 8. Accesso ai dati reali (v1.1.0)
+
+Dalla v1.1.0 l'app accede ai dati reali dell'utente autenticandosi con il
+proprio account Argo (codice scuola + username + password). Il protocollo di
+didUP Famiglia — non documentato pubblicamente — è stato ricostruito dal
+traffico dell'app ufficiale tramite implementazioni open source di terze parti
+(ad es. `ha-didup-famiglia`, `portaleargo-api`, `didupwrapper`,
+`myschooldiary`), con verifica incrociata delle costanti estratte dall'APK.
+
+### Flusso di autenticazione (`data/argo/`)
+
+1. **OAuth2 + PKCE** su `auth.portaleargo.it/oauth2/auth` (S256, state/nonce
+   casuali, `prompt=login`, redirect `it.argosoft.didup.famiglia.new://login-callback`).
+2. **SSO** form-POST a `www.portaleargo.it/auth/sso/login` con
+   `famiglia_customer_code` = codice scuola, username, password.
+3. Gestione della catena di redirect/consenso fino al `code` OAuth
+   (lato server può proporre una pagina HTML di consenso da seguire).
+4. **Token exchange** su `.../oauth2/token` (PKCE `code_verifier`).
+5. **Login applicativo** `POST login` → profili figli (`token`, `codMin`,
+   `opzioni`) e `GET profilo` → anagrafica, classe, scuola, anno.
+6. **Dashboard** `POST dashboard/dashboard` → voti, medie, compiti,
+   registro/lezioni, bacheca, note, assenze, promemoria.
+
+### API usate (`data/argo/ArgoClient.kt`)
+
+- Base primaria `https://didattica.portaleargo.it/famiglia/api/` (web, attiva);
+  fallback legacy `https://www.portaleargo.it/appfamiglia/api/rest/`.
+- Header richiesti: `argo-client-version`, `Authorization: Bearer`,
+  `x-auth-token`, `x-cod-min` (+ `os-type: WEB` sull'API Famiglia).
+- HTTP 410 = versione client respinta; 429 = rate limit; 401/403 = re-login.
+- Mapping difensivo dei campi JSON (`data/argo/ArgoMapper.kt`): nomi alternativi
+  e mai crash su campi mancanti, come fanno i client open source di riferimento.
+
+### Limiti dichiarati
+
+- Le API sono **non ufficiali** e possono cambiare senza preavviso.
+- Sezioni non coperte dalle chiamate usate (tasse, ricevimenti, pagella,
+  mensa, comunicazioni ministeriali) restano dimostrative.
+- Le credenziali dell'utente restano solo sul suo dispositivo (SharedPreferences)
+  e vengono usate esclusivamente per accedere al proprio account Argo.

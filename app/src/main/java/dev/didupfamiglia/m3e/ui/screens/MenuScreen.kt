@@ -24,7 +24,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import dev.didupfamiglia.m3e.data.CategoriaMenu
-import dev.didupfamiglia.m3e.data.DemoData
+import dev.didupfamiglia.m3e.data.SchoolData
 import dev.didupfamiglia.m3e.data.MenuVoce
 import dev.didupfamiglia.m3e.ui.components.AccentIcon
 import dev.didupfamiglia.m3e.ui.components.AppIcons
@@ -53,7 +53,7 @@ private fun iconFor(id: String): ImageVector = when (id) {
  */
 @Composable
 fun MenuScreen(onOpen: (String) -> Unit) {
-    val voci = DemoData.menu
+    val voci = SchoolData.menu
     val categorie = listOf(
         CategoriaMenu.DIDATTICA to "Didattica",
         CategoriaMenu.COMUNICAZIONE to "Comunicazione",

@@ -23,7 +23,9 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import dev.didupfamiglia.m3e.data.DemoData
+import androidx.compose.ui.platform.LocalContext
+import dev.didupfamiglia.m3e.data.SchoolData
+import dev.didupfamiglia.m3e.data.argo.SessionStore
 import dev.didupfamiglia.m3e.ui.components.AppIcons
 import dev.didupfamiglia.m3e.ui.screens.AppelloScreen
 import dev.didupfamiglia.m3e.ui.screens.BachecaScreen
@@ -79,9 +81,12 @@ fun DidUpApp(navController: NavHostController = rememberNavController()) {
         composable("mensa") { MensaScreen(onBack = { navController.popBackStack() }) }
         composable("comunicazioni") { ComunicazioniScreen(onBack = { navController.popBackStack() }) }
         composable("profilo") {
+            val context = LocalContext.current
             ProfiloScreen(
                 onBack = { navController.popBackStack() },
                 onLogout = {
+                    SessionStore.pulisciToken(context)
+                    SchoolData.resetDemo()
                     navController.navigate("login") {
                         popUpTo(0) { inclusive = true }
                     }
@@ -90,7 +95,7 @@ fun DidUpApp(navController: NavHostController = rememberNavController()) {
         }
         composable("placeholder/{id}") { entry ->
             val id = entry.arguments?.getString("id") ?: ""
-            val voce = DemoData.menu.firstOrNull { it.id == id }
+            val voce = SchoolData.menu.firstOrNull { it.id == id }
             PlaceholderScreen(
                 titolo = voce?.titolo ?: "didUP Famiglia",
                 onBack = { navController.popBackStack() },

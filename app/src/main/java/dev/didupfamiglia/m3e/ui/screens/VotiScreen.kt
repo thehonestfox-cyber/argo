@@ -35,7 +35,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import dev.didupfamiglia.m3e.data.DemoData
+import dev.didupfamiglia.m3e.data.SchoolData
 import dev.didupfamiglia.m3e.data.Materia
 import dev.didupfamiglia.m3e.ui.components.AccentIcon
 import dev.didupfamiglia.m3e.ui.components.AppIcons
@@ -53,7 +53,7 @@ import java.util.Locale
 @Composable
 fun VotiScreen(onBack: () -> Unit) {
     var tab by remember { mutableIntStateOf(0) }
-    val materie = DemoData.materie
+    val materie = SchoolData.materie
 
     DetailScaffold(titolo = "Voti", onBack = onBack) { padding ->
         LazyColumn(
@@ -115,7 +115,7 @@ fun VotiScreen(onBack: () -> Unit) {
                             )
                             Spacer(Modifier.height(12.dp))
                             Text(
-                                String.format(Locale.ITALY, "Media complessiva: %.2f", DemoData.mediaGenerale()),
+                                String.format(Locale.ITALY, "Media complessiva: %.2f", SchoolData.mediaGenerale()),
                                 style = MaterialTheme.typography.titleLarge,
                                 color = MaterialTheme.colorScheme.primary,
                             )

@@ -28,7 +28,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import dev.didupfamiglia.m3e.data.DemoData
+import dev.didupfamiglia.m3e.data.SchoolData
 import dev.didupfamiglia.m3e.data.VoceBacheca
 import dev.didupfamiglia.m3e.ui.components.AccentIcon
 import dev.didupfamiglia.m3e.ui.components.AppIcons
@@ -43,7 +43,7 @@ import dev.didupfamiglia.m3e.ui.theme.BrandYellow
 @Composable
 fun BachecaScreen(onBack: () -> Unit) {
     var query by remember { mutableStateOf("") }
-    val voci = DemoData.bacheca.filter {
+    val voci = SchoolData.bacheca.filter {
         query.isBlank() || it.titolo.contains(query, ignoreCase = true) || it.testo.contains(query, ignoreCase = true)
     }
 
@@ -142,7 +142,7 @@ fun NoteScreen(onBack: () -> Unit) {
             contentPadding = PaddingValues(vertical = 12.dp, horizontal = 20.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            items(DemoData.note) { nota ->
+            items(SchoolData.note) { nota ->
                 Card(
                     shape = MaterialTheme.shapes.medium,
                     colors = CardDefaults.cardColors(
@@ -185,7 +185,7 @@ fun NoteScreen(onBack: () -> Unit) {
  */
 @Composable
 fun CompitiScreen(onBack: () -> Unit) {
-    val compiti = DemoData.giorni.flatMap { g -> g.compiti.map { g.data to it } }
+    val compiti = SchoolData.giorni.flatMap { g -> g.compiti.map { g.data to it } }
     DetailScaffold(titolo = "Compiti assegnati", onBack = onBack) { padding ->
         LazyColumn(
             modifier = Modifier.fillMaxSize().padding(padding),
