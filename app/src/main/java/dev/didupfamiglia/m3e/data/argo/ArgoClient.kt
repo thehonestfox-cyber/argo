@@ -136,7 +136,7 @@ class ArgoClient {
         scambiaCodice(code, verifier, state)
 
         // 5) login applicativo -> profili figli
-        return completaProfili(caricaProfili())
+        return caricaProfili()
     }
 
     private fun eseguiSso(
@@ -469,7 +469,7 @@ class ArgoClient {
     suspend fun ripristina(refresh: String): List<ArgoProfilo> {
         refreshToken = refresh
         rinnovaToken()
-        return completaProfili(caricaProfili())
+        return caricaProfili()
     }
 
     private fun listaOggetti(value: Any?): List<JSONObject> = when (value) {

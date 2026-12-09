@@ -56,7 +56,7 @@ internal object ArgoHttp {
     }
 
     private fun readBody(conn: HttpURLConnection): String {
-        val stream: InputStream? = try {
+        val stream = try {
             if (conn.responseCode in 200..299) conn.inputStream else conn.errorStream
         } catch (_: Exception) {
             null
