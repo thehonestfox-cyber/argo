@@ -1,7 +1,7 @@
-package it.argosoft.didup.famiglia.ui.screens
+package dev.didupfamiglia.m3e.ui.screens
 
 import androidx.compose.foundation.layout.PaddingValues
-import it.argosoft.didup.famiglia.ui.components.AppIcons
+import dev.didupfamiglia.m3e.ui.components.AppIcons
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api

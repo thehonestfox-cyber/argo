@@ -2,7 +2,7 @@
 
 > Report di analisi dell'APK `it.argosoft.didup.famiglia.new-1.31.1.apk`
 > che documenta la ricostruzione dell'app in Kotlin + Jetpack Compose
-> con Material 3 Expressive (`v1.31.1-m3e`).
+> con Material 3 Expressive (`didUP Famiglia M3E` v1.0.0, app indipendente).
 
 ## 1. File analizzato
 
@@ -132,8 +132,9 @@ repository REST/OIDC reale.
 ## 7. Note di sicurezza
 
 - Nessun segreto estratto: la config Firebase è placeholder (`not_set`).
-- L'APK ricostruito usa package ID identico all'originale ma **firma diversa**
-  (keystore generata in CI): non installabile "sopra" l'originale — comportamento
-  voluto per un rebuild di studio.
+- L'APK ricostruito è un'**app a parte**: applicationId proprio
+  (`dev.didupfamiglia.m3e`, vs `it.argosoft.didup.famiglia.new` dell'originale),
+  versioning indipendente e firma diversa (keystore generata in CI). Si installa
+  affiancata all'originale e **non può sostituire né aggiornare l'app ufficiale**.
 - Questa ricostruzione non è affiliata ad Argo Software; è un esercizio di
   reverse engineering/Material 3 Expressive.

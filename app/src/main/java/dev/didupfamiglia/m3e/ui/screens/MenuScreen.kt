@@ -1,4 +1,4 @@
-package it.argosoft.didup.famiglia.ui.screens
+package dev.didupfamiglia.m3e.ui.screens
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -23,11 +23,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import it.argosoft.didup.famiglia.data.CategoriaMenu
-import it.argosoft.didup.famiglia.data.DemoData
-import it.argosoft.didup.famiglia.data.MenuVoce
-import it.argosoft.didup.famiglia.ui.components.AccentIcon
-import it.argosoft.didup.famiglia.ui.components.AppIcons
+import dev.didupfamiglia.m3e.data.CategoriaMenu
+import dev.didupfamiglia.m3e.data.DemoData
+import dev.didupfamiglia.m3e.data.MenuVoce
+import dev.didupfamiglia.m3e.ui.components.AccentIcon
+import dev.didupfamiglia.m3e.ui.components.AppIcons
 
 private fun iconFor(id: String): ImageVector = when (id) {
     "orario" -> AppIcons.Clock

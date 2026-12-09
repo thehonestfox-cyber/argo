@@ -1,4 +1,4 @@
-package it.argosoft.didup.famiglia.ui.theme
+package dev.didupfamiglia.m3e.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
@@ -6,7 +6,7 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
-import it.argosoft.didup.famiglia.R
+import dev.didupfamiglia.m3e.R
 
 // Poppins — the typeface of the original app (SIL OFL), bundled in res/font.
 val Poppins = FontFamily(

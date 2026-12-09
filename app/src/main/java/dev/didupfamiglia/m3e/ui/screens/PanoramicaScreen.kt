@@ -1,4 +1,4 @@
-package it.argosoft.didup.famiglia.ui.screens
+package dev.didupfamiglia.m3e.ui.screens
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
@@ -42,19 +42,19 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import it.argosoft.didup.famiglia.data.DemoData
-import it.argosoft.didup.famiglia.data.VoceBacheca
-import it.argosoft.didup.famiglia.ui.components.AccentIcon
-import it.argosoft.didup.famiglia.ui.components.AppIcons
-import it.argosoft.didup.famiglia.ui.components.SectionHeader
-import it.argosoft.didup.famiglia.ui.components.StatBlob
-import it.argosoft.didup.famiglia.ui.components.StatusPill
-import it.argosoft.didup.famiglia.ui.theme.BlobShape
-import it.argosoft.didup.famiglia.ui.theme.BrandGreen
-import it.argosoft.didup.famiglia.ui.theme.BrandRed
-import it.argosoft.didup.famiglia.ui.theme.BrandSky
-import it.argosoft.didup.famiglia.ui.theme.BrandTeal
-import it.argosoft.didup.famiglia.ui.theme.BrandYellow
+import dev.didupfamiglia.m3e.data.DemoData
+import dev.didupfamiglia.m3e.data.VoceBacheca
+import dev.didupfamiglia.m3e.ui.components.AccentIcon
+import dev.didupfamiglia.m3e.ui.components.AppIcons
+import dev.didupfamiglia.m3e.ui.components.SectionHeader
+import dev.didupfamiglia.m3e.ui.components.StatBlob
+import dev.didupfamiglia.m3e.ui.components.StatusPill
+import dev.didupfamiglia.m3e.ui.theme.BlobShape
+import dev.didupfamiglia.m3e.ui.theme.BrandGreen
+import dev.didupfamiglia.m3e.ui.theme.BrandRed
+import dev.didupfamiglia.m3e.ui.theme.BrandSky
+import dev.didupfamiglia.m3e.ui.theme.BrandTeal
+import dev.didupfamiglia.m3e.ui.theme.BrandYellow
 import java.util.Locale
 
 @Composable

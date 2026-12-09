@@ -1,13 +1,13 @@
-package it.argosoft.didup.famiglia.data
+package dev.didupfamiglia.m3e.data
 
-import it.argosoft.didup.famiglia.ui.theme.BrandNavy
-import it.argosoft.didup.famiglia.ui.theme.BrandGreenDeep
-import it.argosoft.didup.famiglia.ui.theme.BrandLilac
-import it.argosoft.didup.famiglia.ui.theme.BrandRedDeep
-import it.argosoft.didup.famiglia.ui.theme.BrandSalmon
-import it.argosoft.didup.famiglia.ui.theme.BrandSky
-import it.argosoft.didup.famiglia.ui.theme.BrandTeal
-import it.argosoft.didup.famiglia.ui.theme.BrandYellowDeep
+import dev.didupfamiglia.m3e.ui.theme.BrandNavy
+import dev.didupfamiglia.m3e.ui.theme.BrandGreenDeep
+import dev.didupfamiglia.m3e.ui.theme.BrandLilac
+import dev.didupfamiglia.m3e.ui.theme.BrandRedDeep
+import dev.didupfamiglia.m3e.ui.theme.BrandSalmon
+import dev.didupfamiglia.m3e.ui.theme.BrandSky
+import dev.didupfamiglia.m3e.ui.theme.BrandTeal
+import dev.didupfamiglia.m3e.ui.theme.BrandYellowDeep
 
 /**
  * Repository dimostrativo: riproduce la struttura informativa dell'app originale

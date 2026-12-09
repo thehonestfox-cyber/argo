@@ -1,4 +1,4 @@
-package it.argosoft.didup.famiglia.ui.screens
+package dev.didupfamiglia.m3e.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -24,14 +24,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import it.argosoft.didup.famiglia.data.DemoData
-import it.argosoft.didup.famiglia.data.StatoTassa
-import it.argosoft.didup.famiglia.ui.components.AccentIcon
-import it.argosoft.didup.famiglia.ui.components.AppIcons
-import it.argosoft.didup.famiglia.ui.components.StatusPill
-import it.argosoft.didup.famiglia.ui.theme.BrandGreen
-import it.argosoft.didup.famiglia.ui.theme.BrandRed
-import it.argosoft.didup.famiglia.ui.theme.BrandYellow
+import dev.didupfamiglia.m3e.data.DemoData
+import dev.didupfamiglia.m3e.data.StatoTassa
+import dev.didupfamiglia.m3e.ui.components.AccentIcon
+import dev.didupfamiglia.m3e.ui.components.AppIcons
+import dev.didupfamiglia.m3e.ui.components.StatusPill
+import dev.didupfamiglia.m3e.ui.theme.BrandGreen
+import dev.didupfamiglia.m3e.ui.theme.BrandRed
+import dev.didupfamiglia.m3e.ui.theme.BrandYellow
 import java.util.Locale
 
 /**

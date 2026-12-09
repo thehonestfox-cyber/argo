@@ -1,4 +1,4 @@
-package it.argosoft.didup.famiglia.ui.components
+package dev.didupfamiglia.m3e.ui.components
 
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
@@ -26,7 +26,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import it.argosoft.didup.famiglia.ui.theme.PillShape
+import dev.didupfamiglia.m3e.ui.theme.PillShape
 
 @Composable
 fun SectionHeader(

@@ -4,17 +4,18 @@ plugins {
 }
 
 android {
-    namespace = "it.argosoft.didup.famiglia"
+    // App INDIPENDENTE dall'app ufficiale di Argo: applicationId proprio,
+    // installabile affiancata all'originale e che non può mai aggiornarlo.
+    namespace = "dev.didupfamiglia.m3e"
     compileSdk = 37
     compileSdkMinor = 2
 
     defaultConfig {
-        // Faithful to the original APK (RE evidence: manifest of it.argosoft.didup.famiglia.new v1.31.1).
-        applicationId = "it.argosoft.didup.famiglia.new"
+        applicationId = "dev.didupfamiglia.m3e"
         minSdk = 24
         targetSdk = 36
-        versionCode = 461
-        versionName = "1.31.1-m3e"
+        versionCode = 1
+        versionName = "1.0.0"
     }
 
     buildTypes {

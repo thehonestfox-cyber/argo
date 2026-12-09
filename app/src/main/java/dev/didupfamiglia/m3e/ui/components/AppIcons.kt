@@ -1,4 +1,4 @@
-package it.argosoft.didup.famiglia.ui.components
+package dev.didupfamiglia.m3e.ui.components
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor

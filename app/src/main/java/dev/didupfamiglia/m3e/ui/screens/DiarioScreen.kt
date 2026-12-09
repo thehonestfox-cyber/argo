@@ -1,4 +1,4 @@
-package it.argosoft.didup.famiglia.ui.screens
+package dev.didupfamiglia.m3e.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -31,15 +31,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import it.argosoft.didup.famiglia.data.DemoData
-import it.argosoft.didup.famiglia.data.Giornata
-import it.argosoft.didup.famiglia.ui.components.AccentIcon
-import it.argosoft.didup.famiglia.ui.components.AppIcons
-import it.argosoft.didup.famiglia.ui.components.StatusPill
-import it.argosoft.didup.famiglia.ui.theme.BrandGreen
-import it.argosoft.didup.famiglia.ui.theme.BrandSalmon
-import it.argosoft.didup.famiglia.ui.theme.BrandSky
-import it.argosoft.didup.famiglia.ui.theme.BrandTeal
+import dev.didupfamiglia.m3e.data.DemoData
+import dev.didupfamiglia.m3e.data.Giornata
+import dev.didupfamiglia.m3e.ui.components.AccentIcon
+import dev.didupfamiglia.m3e.ui.components.AppIcons
+import dev.didupfamiglia.m3e.ui.components.StatusPill
+import dev.didupfamiglia.m3e.ui.theme.BrandGreen
+import dev.didupfamiglia.m3e.ui.theme.BrandSalmon
+import dev.didupfamiglia.m3e.ui.theme.BrandSky
+import dev.didupfamiglia.m3e.ui.theme.BrandTeal
 
 /**
  * Diario: lezioni del giorno e compiti da consegnare
@@ -212,7 +212,7 @@ private fun DayChip(
 }
 
 @Composable
-private fun LezioneCard(giornata: Giornata, index: Int, ora: it.argosoft.didup.famiglia.data.OraLezione) {
+private fun LezioneCard(giornata: Giornata, index: Int, ora: dev.didupfamiglia.m3e.data.OraLezione) {
     Card(
         modifier = Modifier
             .fillMaxWidth()

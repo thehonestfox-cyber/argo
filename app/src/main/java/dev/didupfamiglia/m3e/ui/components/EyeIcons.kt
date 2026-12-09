@@ -1,4 +1,4 @@
-package it.argosoft.didup.famiglia.ui.components
+package dev.didupfamiglia.m3e.ui.components
 
 // File di appoggio: icone aggiuntive usate nella login (mostra/nascondi password).
 

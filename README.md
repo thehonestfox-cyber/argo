@@ -7,7 +7,8 @@ engineering** dell'APK originale e riscrittura nativa in
 
 - 📄 [`REVERSE_ENGINEERING.md`](REVERSE_ENGINEERING.md) — report completo dell'analisi
 - 🎨 Palette del brand (`#34558B`, `#00A4B8`, `#FCBB41`…) e font Poppins estratti dall'APK
-- 📱 Package ID identico all'originale, versionName `1.31.1-m3e`
+- 📱 **App indipendente**: applicationId `dev.didupfamiglia.m3e`, versionName `1.0.0` —
+  si installa affiancata all'app ufficiale e **non la aggiorna mai**
 
 ## Schermate
 

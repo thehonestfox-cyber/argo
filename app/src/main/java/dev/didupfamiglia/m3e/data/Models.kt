@@ -1,4 +1,4 @@
-package it.argosoft.didup.famiglia.data
+package dev.didupfamiglia.m3e.data
 
 import androidx.compose.ui.graphics.Color
 

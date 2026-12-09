@@ -1,4 +1,4 @@
-package it.argosoft.didup.famiglia.ui.screens
+package dev.didupfamiglia.m3e.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -27,13 +27,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import it.argosoft.didup.famiglia.data.DemoData
-import it.argosoft.didup.famiglia.ui.components.StatusPill
-import it.argosoft.didup.famiglia.ui.theme.BrandLilac
-import it.argosoft.didup.famiglia.ui.theme.BrandSalmon
-import it.argosoft.didup.famiglia.ui.theme.BrandSky
-import it.argosoft.didup.famiglia.ui.theme.BrandTeal
-import it.argosoft.didup.famiglia.ui.theme.BrandYellow
+import dev.didupfamiglia.m3e.data.DemoData
+import dev.didupfamiglia.m3e.ui.components.StatusPill
+import dev.didupfamiglia.m3e.ui.theme.BrandLilac
+import dev.didupfamiglia.m3e.ui.theme.BrandSalmon
+import dev.didupfamiglia.m3e.ui.theme.BrandSky
+import dev.didupfamiglia.m3e.ui.theme.BrandTeal
+import dev.didupfamiglia.m3e.ui.theme.BrandYellow
 
 private val coloriMaterie = mapOf(
     "Matematica" to BrandTeal,

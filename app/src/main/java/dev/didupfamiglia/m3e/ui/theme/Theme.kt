@@ -1,4 +1,4 @@
-package it.argosoft.didup.famiglia.ui.theme
+package dev.didupfamiglia.m3e.ui.theme
 
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme

@@ -1,7 +1,7 @@
-package it.argosoft.didup.famiglia.ui.screens
+package dev.didupfamiglia.m3e.ui.screens
 
 import androidx.compose.foundation.Image
-import it.argosoft.didup.famiglia.ui.components.AppIcons
+import dev.didupfamiglia.m3e.ui.components.AppIcons
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -47,11 +47,11 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import it.argosoft.didup.famiglia.R
-import it.argosoft.didup.famiglia.ui.components.EyeIcon
-import it.argosoft.didup.famiglia.ui.components.EyeOffIcon
-import it.argosoft.didup.famiglia.ui.components.M3ExpressiveLoader
-import it.argosoft.didup.famiglia.ui.theme.PillShape
+import dev.didupfamiglia.m3e.R
+import dev.didupfamiglia.m3e.ui.components.EyeIcon
+import dev.didupfamiglia.m3e.ui.components.EyeOffIcon
+import dev.didupfamiglia.m3e.ui.components.M3ExpressiveLoader
+import dev.didupfamiglia.m3e.ui.theme.PillShape
 import kotlinx.coroutines.delay
 
 @Composable
@@ -180,7 +180,7 @@ fun LoginScreen(onLoggedIn: () -> Unit) {
 
             Spacer(Modifier.height(24.dp))
             Text(
-                text = "Accesso tramite identità digitale Argo (OpenID Connect)\nArgo Software S.r.l. — v1.31.1-m3e",
+                text = "Accesso tramite identità digitale Argo (OpenID Connect)\nRicostruzione open source non ufficiale — v1.0.0",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,

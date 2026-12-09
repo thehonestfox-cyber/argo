@@ -86,16 +86,19 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.create_release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.31.1-m3e
-          name: didUP Famiglia — Material 3 Expressive v1.31.1-m3e
+          tag_name: v1.0.0
+          name: didUP Famiglia M3E v1.0.0 — rebuild Material 3 Expressive
           body: |
-            Ricostruzione di `didUP Famiglia` (it.argosoft.didup.famiglia.new v1.31.1)
-            ottenuta tramite reverse engineering dell'APK originale e riscrittura
-            nativa in Kotlin + Jetpack Compose con **Material 3 Expressive**.
+            **App indipendente**: ricostruzione open source di `didUP Famiglia`
+            (Argo Software) ottenuta tramite reverse engineering dell'APK originale
+            e riscrittura nativa in Kotlin + Jetpack Compose con **Material 3 Expressive**.
+
+            ⚠️ **Non è un aggiornamento dell'app ufficiale**: ha un applicationId
+            proprio (`dev.didupfamiglia.m3e`), si installa affiancata all'originale
+            e non la sostituisce né la aggiorna mai.
 
             - 📄 Report di reverse engineering: `REVERSE_ENGINEERING.md`
             - 🎨 Palette e tipografia (Poppins) estratti dall'APK originale
-            - 📦 Package ID identico all'originale: `it.argosoft.didup.famiglia.new`
             - 🔏 APK firmato con keystore generata in CI (firma non ufficiale)
           files: |
             app/build/outputs/apk/release/*.apk

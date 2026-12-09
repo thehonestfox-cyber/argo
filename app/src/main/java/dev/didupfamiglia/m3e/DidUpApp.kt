@@ -1,4 +1,4 @@
-package it.argosoft.didup.famiglia
+package dev.didupfamiglia.m3e
 
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.core.tween
@@ -23,25 +23,25 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import it.argosoft.didup.famiglia.data.DemoData
-import it.argosoft.didup.famiglia.ui.components.AppIcons
-import it.argosoft.didup.famiglia.ui.screens.AppelloScreen
-import it.argosoft.didup.famiglia.ui.screens.BachecaScreen
-import it.argosoft.didup.famiglia.ui.screens.ComunicazioniScreen
-import it.argosoft.didup.famiglia.ui.screens.CompitiScreen
-import it.argosoft.didup.famiglia.ui.screens.DiarioScreen
-import it.argosoft.didup.famiglia.ui.screens.LoginScreen
-import it.argosoft.didup.famiglia.ui.screens.MensaScreen
-import it.argosoft.didup.famiglia.ui.screens.MenuScreen
-import it.argosoft.didup.famiglia.ui.screens.NoteScreen
-import it.argosoft.didup.famiglia.ui.screens.OrarioScreen
-import it.argosoft.didup.famiglia.ui.screens.PagellaScreen
-import it.argosoft.didup.famiglia.ui.screens.PanoramicaScreen
-import it.argosoft.didup.famiglia.ui.screens.PlaceholderScreen
-import it.argosoft.didup.famiglia.ui.screens.ProfiloScreen
-import it.argosoft.didup.famiglia.ui.screens.RicevimentoScreen
-import it.argosoft.didup.famiglia.ui.screens.TasseScreen
-import it.argosoft.didup.famiglia.ui.screens.VotiScreen
+import dev.didupfamiglia.m3e.data.DemoData
+import dev.didupfamiglia.m3e.ui.components.AppIcons
+import dev.didupfamiglia.m3e.ui.screens.AppelloScreen
+import dev.didupfamiglia.m3e.ui.screens.BachecaScreen
+import dev.didupfamiglia.m3e.ui.screens.ComunicazioniScreen
+import dev.didupfamiglia.m3e.ui.screens.CompitiScreen
+import dev.didupfamiglia.m3e.ui.screens.DiarioScreen
+import dev.didupfamiglia.m3e.ui.screens.LoginScreen
+import dev.didupfamiglia.m3e.ui.screens.MensaScreen
+import dev.didupfamiglia.m3e.ui.screens.MenuScreen
+import dev.didupfamiglia.m3e.ui.screens.NoteScreen
+import dev.didupfamiglia.m3e.ui.screens.OrarioScreen
+import dev.didupfamiglia.m3e.ui.screens.PagellaScreen
+import dev.didupfamiglia.m3e.ui.screens.PanoramicaScreen
+import dev.didupfamiglia.m3e.ui.screens.PlaceholderScreen
+import dev.didupfamiglia.m3e.ui.screens.ProfiloScreen
+import dev.didupfamiglia.m3e.ui.screens.RicevimentoScreen
+import dev.didupfamiglia.m3e.ui.screens.TasseScreen
+import dev.didupfamiglia.m3e.ui.screens.VotiScreen
 
 private data class BottomTab(val route: String, val label: String, val icon: ImageVector)
 
