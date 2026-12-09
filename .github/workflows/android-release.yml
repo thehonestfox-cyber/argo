@@ -60,8 +60,15 @@ jobs:
         run: |
           {
             echo "## CI build failure — $(date -u +%FT%TZ)"
+            echo
+            echo "### Errori (e:/error:/FAILURE)"
             echo '```'
-            tail -n 150 build-out.log || echo "(no build-out.log)"
+            { grep -E "^e: |error:|What went wrong|Could not|FAILURE:|> Task .* FAILED" build-out.log || true; } | head -60
+            echo '```'
+            echo
+            echo "### Tail del log"
+            echo '```'
+            tail -n 60 build-out.log || echo "(no build-out.log)"
             echo '```'
           } > ci-failure-body.md
           gh issue create --repo "$GITHUB_REPOSITORY" \
