@@ -6,13 +6,13 @@ plugins {
 
 android {
     namespace = "it.argosoft.didup.famiglia"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         // Faithful to the original APK (RE evidence: manifest of it.argosoft.didup.famiglia.new v1.31.1).
         applicationId = "it.argosoft.didup.famiglia.new"
         minSdk = 24
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 461
         versionName = "1.31.1-m3e"
     }
@@ -57,7 +57,9 @@ android {
 }
 
 kotlin {
-    jvmToolchain(17)
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    }
 }
 
 dependencies {

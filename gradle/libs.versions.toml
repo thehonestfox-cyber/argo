@@ -1,9 +1,9 @@
-# Version catalog. I gruppi Compose usano il set coerente verificato su progetti
-# recenti (photo-widget: material3 1.6.0-alpha02 + compose 1.14.0-alpha02 con
-# LoadingIndicator/ExperimentalMaterial3ExpressiveApi pubblici).
+# Version catalog. Il toolchain (Gradle/AGP/Kotlin) e le versioni Compose sono
+# il set coerente verificato su fibelatti/photo-widget (material3 1.6.0-alpha02
+# con LoadingIndicator/ExperimentalMaterial3ExpressiveApi pubblici).
 [versions]
-agp = "8.9.1"
-kotlin = "2.3.0"
+agp = "9.5.3"
+kotlin = "2.5.0"
 coreKtx = "1.15.0"
 activityCompose = "1.13.0"
 lifecycle = "2.11.1"
