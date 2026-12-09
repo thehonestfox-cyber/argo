@@ -6,6 +6,7 @@ plugins {
 android {
     namespace = "it.argosoft.didup.famiglia"
     compileSdk = 37
+    compileSdkMinor = 2
 
     defaultConfig {
         // Faithful to the original APK (RE evidence: manifest of it.argosoft.didup.famiglia.new v1.31.1).
